@@ -31,6 +31,16 @@ Symptom checks · First aid · Lab report explanations · Period tracking · Men
 > [!IMPORTANT]
 > Jachaoo is for information only. AI-generated content is not a medical diagnosis. In an emergency, contact local emergency services.
 
+## 📸 Screenshots
+
+<div align="center">
+
+| Home | Symptom checker | Lab report | Period tracker | Mental Health
+|:---:|:---:|:---:|:---:|
+| <img src="screenshots/home.jpg" width="200"> | <img src="screenshots/symptom.jpg" width="200"> | <img src="screenshots/lab-report.jpg" width="200"> | <img src="screenshots/period.jpg" width="200"> | <img src="screenshots/mental.jpg" width="200">
+
+</div>
+
 ## ✨ Features
 
 <details open>
@@ -67,12 +77,13 @@ Stress, anxiety and depression check-ins, breathing exercises, daily goals, a ch
 
 ```mermaid
 flowchart LR
-    A[📱 React Native + Expo app] -->|REST| B[🟢 Node.js + Express API]
-    A -.->|Sign in| C[🔐 Clerk]
-    B --> D[(🍃 MongoDB Atlas)]
-    B --> E[☁️ Cloudinary]
-    B --> F[🐍 Flask AI service]
-    F --> G[✨ Google Gemini]
+    A["React Native + Expo app"] -->|REST| B["Node.js + Express API"]
+    A -->|Symptoms and lab reports| F
+    A -.->|Sign in| C["Clerk"]
+    B --> D[("MongoDB Atlas")]
+    B --> E["Cloudinary"]
+    B --> F["Flask AI service"]
+    F --> G["Google Gemini"]
 ```
 
 **Engineering highlights**
