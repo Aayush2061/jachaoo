@@ -1,134 +1,190 @@
+<div align="center">
+
+<img src="jachaoo-frontend/assets/images/jachao-icon-final.png" alt="Jachaoo logo" width="180" />
+
 # Jachaoo
 
-Jachaoo is a health and wellness mobile app built by computer engineering students in Nepal. It brings together AI-assisted health information, first-aid guidance, lab-report explanations, menstrual-cycle tracking, and sleep and mental-wellness resources.
+### An AI-assisted health companion, built in Nepal 🇳🇵
 
-> **Health notice:** Jachaoo is for informational purposes only. AI-generated content is not a medical diagnosis or a substitute for a qualified health professional. In an emergency, contact local emergency services.
+Symptom checks · First aid · Lab report explanations · Period tracking · Mental wellness
 
-## Project components
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
 
-- **Mobile app:** React Native, Expo, Expo Router, and Clerk authentication (`jachaoo-frontend/`)
-- **API server:** Node.js, Express, MongoDB/Mongoose, Clerk, and Cloudinary (`jachaoo-backend/node_server/`)
-- **AI API:** Flask and Google Generative AI (`jachaoo-backend/flask_server/`)
+[Features](#-features) · [Architecture](#-architecture) · [Journey](#-the-journey) · [Run it locally](#-run-it-locally)
 
-## Requirements
+</div>
 
-- Git
-- Node.js and npm
-- Python 3.12 (the Flask project specifies this in `.python-version`)
-- An Android phone with Expo Go or an Android emulator. iOS Simulator requires macOS and Xcode.
-- Accounts/credentials for MongoDB Atlas, Clerk, Cloudinary, and Google AI (for the features that use them)
+---
 
-## Clone and configure
+## ⚡ At a glance
 
-Clone the repository, then enter the project folder:
+| 👥 Team | 📲 Reach | 🧩 Scope | 📌 Status |
+|:---:|:---:|:---:|:---:|
+| 2 computer engineering students | ~1,000 Play Store downloads | Mobile app, 2 backend services, landing page | Servers paused |
+
+> [!IMPORTANT]
+> Jachaoo is for information only. AI-generated content is not a medical diagnosis. In an emergency, contact local emergency services.
+
+## ✨ Features
+
+<details open>
+<summary><b>🩺 Symptom checker</b></summary>
+
+Asks follow-up questions based on your symptoms and health profile, then suggests three possible conditions.
+</details>
+
+<details>
+<summary><b>🚑 First-aid chat</b></summary>
+
+Chat-based guidance for emergency situations, including CPR.
+</details>
+
+<details>
+<summary><b>🧪 Lab report analysis</b></summary>
+
+Take or upload a photo of a report and get a plain-language explanation, diet, exercise and lifestyle suggestions, and warnings. Reports are saved in a gallery for later.
+</details>
+
+<details>
+<summary><b>🌸 Period tracking</b></summary>
+
+Cycle calendar with predicted periods and fertile days, daily symptom logging with AI feedback, a chat assistant, and a guide to all four cycle phases.
+</details>
+
+<details>
+<summary><b>🧠 Mental wellness</b></summary>
+
+Stress, anxiety and depression check-ins, breathing exercises, daily goals, a chat companion, and sleep resources (natural audio, rituals, herbal remedies, checklist).
+</details>
+
+## 🏗 Architecture
+
+```mermaid
+flowchart LR
+    A[📱 React Native + Expo app] -->|REST| B[🟢 Node.js + Express API]
+    A -.->|Sign in| C[🔐 Clerk]
+    B --> D[(🍃 MongoDB Atlas)]
+    B --> E[☁️ Cloudinary]
+    B --> F[🐍 Flask AI service]
+    F --> G[✨ Google Gemini]
+```
+
+**Engineering highlights**
+
+- AI logic lives in its own Flask service, separate from the main API.
+- Per-user daily limits on AI requests help control API cost.
+- Symptom checker has a versioned (`v2`) API.
+- In-app account deletion.
+
+## 🚀 The journey
+
+1. **Researched** health tech as a problem worth solving.
+2. **Built** the mobile app, APIs and landing page.
+3. **Shipped** to the Play Store and reached about 1,000 downloads.
+4. **Validated** by visiting clinics, medical stores and doctors to find a revenue model.
+5. **Learned** that running costs need a revenue plan early. We paused the servers when we could not find one.
+
+## 🛠 Run it locally
+
+<details>
+<summary><b>Requirements</b></summary>
+
+- Git, Node.js, npm, Python 3.12
+- Android phone with Expo Go, or an Android emulator
+- Accounts for MongoDB Atlas, Clerk, Cloudinary and Google AI
+</details>
+
+<details>
+<summary><b>1. Clone and configure</b></summary>
 
 ```bash
 git clone https://github.com/Aayush2061/jachaoo.git
 cd jachaoo
 ```
 
-Create local environment files; they are intentionally not included in the repository. **Never commit or share `.env` files, API keys, database passwords, or private keys.**
+Never commit `.env` files.
 
-### 1. Node.js API environment
-
-Create `jachaoo-backend/node_server/.env` with these variables:
+`jachaoo-backend/node_server/.env`
 
 ```dotenv
-MONGODB_URI=<your MongoDB Atlas connection URI>
-CLERK_SECRET_KEY=<your Clerk secret key>
-CLOUDINARY_CLOUD_NAME=<your Cloudinary cloud name>
-CLOUDINARY_API_KEY=<your Cloudinary API key>
-CLOUDINARY_API_SECRET=<your Cloudinary API secret>
+MONGODB_URI=
+CLERK_SECRET_KEY=
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
 FLASK_API_URL=http://<computer-LAN-IP>:8000
 PORT=5000
 ```
 
-Get the MongoDB URI from Atlas **Connect → Drivers** after creating a database user and allowing your client IP in Network Access. Replace the URI password placeholder with that database user's password; URL-encode special characters in it. Get Clerk and Cloudinary credentials from their respective dashboards.
-
-### 2. Flask environment
-
-Create `jachaoo-backend/flask_server/.env`:
+`jachaoo-backend/flask_server/.env`
 
 ```dotenv
-FINAL_API_KEY=<your Google AI API key>
+FINAL_API_KEY=
 ```
 
-### 3. Expo environment
-
-Create `jachaoo-frontend/.env`:
+`jachaoo-frontend/.env` (these values are visible to users, so never put secrets here)
 
 ```dotenv
-EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=<your Clerk publishable key>
+EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=
 EXPO_PUBLIC_API_URL=http://<computer-LAN-IP>:5000
 EXPO_PUBLIC_FLASK_API_URL=http://<computer-LAN-IP>:8000
-EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME=<your Cloudinary cloud name>
-EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET=<your Cloudinary unsigned upload preset>
+EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME=
+EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET=
 ```
 
-Use the computer's LAN IP address (not `localhost`) when running Expo Go on a physical phone, and connect the phone and computer to the same network. For the Android emulator, the host computer is usually reachable at `10.0.2.2`; use that host in the API URLs instead. `EXPO_PUBLIC_` values are bundled into the app and are visible to users, so **never put secrets** (such as Cloudinary API secrets, Clerk secret keys, or database credentials) in the Expo environment file.
+On the Android emulator, use `10.0.2.2` instead of the LAN IP.
+</details>
 
-## Install dependencies
+<details>
+<summary><b>2. Install and run</b></summary>
 
-Run each command from the indicated directory:
-
-```bash
-cd jachaoo-backend/node_server
-npm install
-```
+Use one terminal per service, each starting from the repository root.
 
 ```bash
-cd ../flask_server
-python3.12 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
-
-```bash
-cd ../../jachaoo-frontend
-npm install
-```
-
-On Windows PowerShell, activate the virtual environment with `venv\Scripts\Activate.ps1` instead of `source venv/bin/activate`.
-
-## Run locally
-
-Start each service in its own terminal, from the repository root.
-
-**Terminal 1 — Flask AI API:**
-
-```bash
+# Terminal 1: AI service (port 8000)
 cd jachaoo-backend/flask_server
-source venv/bin/activate
+python3.12 -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 python app.py
 ```
 
-Flask listens on port `8000`.
-
-**Terminal 2 — Node.js API:**
-
 ```bash
+# Terminal 2: API (port 5000)
 cd jachaoo-backend/node_server
+npm install
 npx nodemon server
 ```
 
-The API listens on port `5000` and connects to MongoDB Atlas.
-
-**Terminal 3 — Expo mobile app:**
-
 ```bash
+# Terminal 3: mobile app
 cd jachaoo-frontend
+npm install
 npm start
 ```
+</details>
 
-Scan the QR code using Expo Go on Android, or press `a` to open an Android emulator. Press `w` to run the web version. Keep the backend and Flask terminals running while using app features that call those services.
+<details>
+<summary><b>Troubleshooting</b></summary>
 
-## Troubleshooting
+- **Phone can't reach the API:** use the LAN IP, share one network, and allow ports 5000, 8000 and Metro through the firewall.
+- **MongoDB errors:** check the cluster is active, your IP is allowed, and the URI credentials are right.
+- **Dependency warnings:** run `npx expo install --check`.
+- **Stale Metro cache:** run `npx expo start --clear`.
+</details>
 
-- **Phone cannot reach an API:** use the computer's LAN IP in both Expo API URLs and `FLASK_API_URL`; ensure the phone and computer share a network and the firewall allows ports `5000`, `8000`, and Expo's Metro port.
-- **MongoDB DNS/authentication error:** verify the Atlas cluster is active, the current IP is allowed, and `MONGODB_URI` uses the correct database user's credentials.
-- **Expo reports dependency-version warnings:** use `npx expo install --check` to see which packages differ from the installed Expo SDK's expected versions.
-- **Metro has stale state:** stop Expo and restart with `npx expo start --clear`.
+---
 
-## Tech stack
+<div align="center">
 
-React Native · Expo · TypeScript · Node.js · Express · MongoDB · Mongoose · Flask · Google Generative AI · Clerk · Cloudinary
+**Built with ❤️ in Nepal**
+
+⭐ Star the repo if you find it interesting
+
+</div>
