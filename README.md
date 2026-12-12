@@ -20,7 +20,7 @@ Symptom checks · First aid · Lab report explanations · Period tracking · Men
 [![Website](https://img.shields.io/badge/Website-jachaoo.com-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.jachaoo.com/)
 
 > **Note:** The backend servers are currently paused, so features in the installed app may not work. Watch the demo to see it in action.
-[Features](#-features) · [Architecture](#-architecture) · [Journey](#-the-journey) · [Run it locally](#-run-it-locally)
+[Demo](#-demo) · [Features](#-features) · [Architecture](#-architecture) · [Journey](#-the-journey) · [Run it locally](#-run-it-locally)
 
 </div>
 
@@ -34,6 +34,15 @@ Symptom checks · First aid · Lab report explanations · Period tracking · Men
 
 > [!IMPORTANT]
 > Jachaoo is for information only. AI-generated content is not a medical diagnosis. In an emergency, contact local emergency services.
+
+## 🎥 Demo
+
+<div align="center">
+  <a href="https://www.youtube.com/watch?v=QlfKv7_U2WQ">
+    <img src="https://img.youtube.com/vi/QlfKv7_U2WQ/hqdefault.jpg" alt="Watch the Jachaoo demo" width="480">
+  </a>
+  <p><b>▶ Click to watch the full app walkthrough</b></p>
+</div>
 
 ## 📸 Screenshots
 
