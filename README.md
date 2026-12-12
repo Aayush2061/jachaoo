@@ -34,12 +34,23 @@ Symptom checks · First aid · Lab report explanations · Period tracking · Men
 ## 📸 Screenshots
 
 <div align="center">
-
-| Home | Symptom checker | Lab report | Period tracker | Mental Health
-| <img src="screenshots/home.jpg" width="200"> | <img src="screenshots/symptom.jpg" width="200"> | <img src="screenshots/lab-report.jpg" width="200"> | <img src="screenshots/period.jpg" width="200"> | <img src="screenshots/mental.jpg" width="200">
-
+<table>
+  <tr>
+    <th>Home</th>
+    <th>Symptom checker</th>
+    <th>Lab report</th>
+    <th>Period tracker</th>
+    <th>Mental health</th>
+  </tr>
+  <tr>
+    <td><img src="screenshots/home.jpg" alt="Home screen" width="160"></td>
+    <td><img src="screenshots/symptom.jpg" alt="Symptom checker" width="160"></td>
+    <td><img src="screenshots/lab-report.jpg" alt="Lab report analysis" width="160"></td>
+    <td><img src="screenshots/period.jpg" alt="Period tracker" width="160"></td>
+    <td><img src="screenshots/mental.jpg" alt="Mental health" width="160"></td>
+  </tr>
+</table>
 </div>
-
 ## ✨ Features
 
 <details open>
