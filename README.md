@@ -36,7 +36,6 @@ Symptom checks · First aid · Lab report explanations · Period tracking · Men
 <div align="center">
 
 | Home | Symptom checker | Lab report | Period tracker | Mental Health
-|:---:|:---:|:---:|:---:|
 | <img src="screenshots/home.jpg" width="200"> | <img src="screenshots/symptom.jpg" width="200"> | <img src="screenshots/lab-report.jpg" width="200"> | <img src="screenshots/period.jpg" width="200"> | <img src="screenshots/mental.jpg" width="200">
 
 </div>
