@@ -16,6 +16,10 @@ Symptom checks · First aid · Lab report explanations · Period tracking · Men
 ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
 
+[![Get it on Google Play](https://img.shields.io/badge/Google_Play-Download-414141?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.jachao.app)
+[![Website](https://img.shields.io/badge/Website-jachaoo.com-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.jachaoo.com/)
+
+> **Note:** The backend servers are currently paused, so features in the installed app may not work. Watch the demo to see it in action.
 [Features](#-features) · [Architecture](#-architecture) · [Journey](#-the-journey) · [Run it locally](#-run-it-locally)
 
 </div>
